@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌾 KrishiMitra AI
 ### Agentic Smart Farming Advisor using IBM Granite, watsonx.ai, LangFlow and RAG
 
@@ -254,3 +255,6 @@ MIT License — See [LICENSE](LICENSE) for details.
 ---
 
 *"Empowering every Indian farmer with AI-driven wisdom"* 🌾
+=======
+# Krishimitra.ai
+>>>>>>> 2332aca217155c7590078bf01178c742efdaa37b
