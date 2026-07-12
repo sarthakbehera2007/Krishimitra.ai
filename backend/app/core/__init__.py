@@ -1,0 +1,1 @@
+"""KrishiMitra AI - Core Package"""

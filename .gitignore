@@ -1,0 +1,61 @@
+# ============================================================
+# KrishiMitra AI — .gitignore
+# ============================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env.local
+*.local
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker volumes (local data)
+mongo_data/
+chroma_data/
+redis_data/
+langflow_data/
+backend_uploads/
+
+# Logs
+*.log
+logs/
+
+# ML model weights
+*.pt
+*.pth
+*.onnx
+
+# Upload temp
+uploads/
+tmp/

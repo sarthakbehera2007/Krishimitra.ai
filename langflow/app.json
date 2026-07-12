@@ -1,0 +1,161 @@
+{
+  "id": "krishimitra-langflow-workflow",
+  "name": "KrishiMitra AI — Multi-Agent Farming Workflow",
+  "description": "IBM Granite 4.0 powered 13-agent farming advisory system with RAG",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "TextInput",
+      "position": { "x": 50, "y": 300 },
+      "data": {
+        "label": "Farmer Query",
+        "description": "Input from farmer (text, voice transcription)",
+        "output": "query"
+      }
+    },
+    {
+      "id": "intent_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 300, "y": 300 },
+      "data": {
+        "label": "Intent Routing Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "system_prompt": "Classify the farmer query into: crop_recommendation, disease_diagnosis, weather_query, soil_analysis, fertilizer_advice, pest_control, irrigation_plan, government_schemes, market_prices, sustainability, general_farming. Return JSON {intent, confidence}",
+        "temperature": 0.1,
+        "max_tokens": 100
+      }
+    },
+    {
+      "id": "rag_retriever",
+      "type": "ChromaDBRetriever",
+      "position": { "x": 300, "y": 500 },
+      "data": {
+        "label": "RAG Knowledge Retriever",
+        "collection": "farming_knowledge",
+        "embedding_model": "ibm/slate-125m-english-rtrvr",
+        "n_results": 5,
+        "description": "Retrieves relevant ICAR/KVK/Government docs from ChromaDB"
+      }
+    },
+    {
+      "id": "crop_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 100 },
+      "data": {
+        "label": "Crop Recommendation Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.3,
+        "max_tokens": 2000
+      }
+    },
+    {
+      "id": "disease_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 200 },
+      "data": {
+        "label": "Plant Disease Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.2,
+        "max_tokens": 1500,
+        "supports_vision": true
+      }
+    },
+    {
+      "id": "weather_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 300 },
+      "data": {
+        "label": "Weather Intelligence Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.5,
+        "max_tokens": 800,
+        "external_api": "OpenWeatherMap"
+      }
+    },
+    {
+      "id": "market_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 400 },
+      "data": {
+        "label": "Market Price Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.4,
+        "max_tokens": 800,
+        "data_source": "Agmarknet/APMC"
+      }
+    },
+    {
+      "id": "scheme_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 500 },
+      "data": {
+        "label": "Government Scheme Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.4,
+        "max_tokens": 1000
+      }
+    },
+    {
+      "id": "fertilizer_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 600, "y": 600 },
+      "data": {
+        "label": "Fertilizer Advisor Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "temperature": 0.3,
+        "max_tokens": 1200
+      }
+    },
+    {
+      "id": "fusion_agent",
+      "type": "IBMGraniteAgent",
+      "position": { "x": 900, "y": 350 },
+      "data": {
+        "label": "Decision Fusion Agent",
+        "model": "ibm/granite-4-8b-instruct",
+        "system_prompt": "Synthesize all agent outputs into ONE comprehensive, prioritized action plan for the farmer. Format: IMMEDIATE ACTIONS, THIS WEEK, THIS SEASON, LONG TERM.",
+        "temperature": 0.4,
+        "max_tokens": 1500
+      }
+    },
+    {
+      "id": "output_node",
+      "type": "TextOutput",
+      "position": { "x": 1150, "y": 350 },
+      "data": {
+        "label": "Final Response",
+        "description": "Multilingual farming advice to farmer"
+      }
+    }
+  ],
+  "edges": [
+    { "source": "input_node",   "target": "intent_agent",    "id": "e1" },
+    { "source": "input_node",   "target": "rag_retriever",   "id": "e2" },
+    { "source": "intent_agent", "target": "crop_agent",      "id": "e3" },
+    { "source": "intent_agent", "target": "disease_agent",   "id": "e4" },
+    { "source": "intent_agent", "target": "weather_agent",   "id": "e5" },
+    { "source": "intent_agent", "target": "market_agent",    "id": "e6" },
+    { "source": "intent_agent", "target": "scheme_agent",    "id": "e7" },
+    { "source": "intent_agent", "target": "fertilizer_agent","id": "e8" },
+    { "source": "rag_retriever","target": "crop_agent",      "id": "e9" },
+    { "source": "rag_retriever","target": "disease_agent",   "id": "e10" },
+    { "source": "rag_retriever","target": "scheme_agent",    "id": "e11" },
+    { "source": "crop_agent",       "target": "fusion_agent","id": "e12" },
+    { "source": "disease_agent",    "target": "fusion_agent","id": "e13" },
+    { "source": "weather_agent",    "target": "fusion_agent","id": "e14" },
+    { "source": "market_agent",     "target": "fusion_agent","id": "e15" },
+    { "source": "scheme_agent",     "target": "fusion_agent","id": "e16" },
+    { "source": "fertilizer_agent", "target": "fusion_agent","id": "e17" },
+    { "source": "fusion_agent",     "target": "output_node", "id": "e18" }
+  ],
+  "metadata": {
+    "ibm_granite_model": "ibm/granite-4-8b-instruct",
+    "embedding_model": "ibm/slate-125m-english-rtrvr",
+    "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+    "total_agents": 13,
+    "rag_enabled": true,
+    "multilingual": ["en", "hi", "od"],
+    "competition": "IBM SkillsBuild AICTE 2026"
+  }
+}

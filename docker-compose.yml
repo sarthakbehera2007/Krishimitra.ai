@@ -1,0 +1,136 @@
+version: "3.9"
+
+# ============================================================
+# KrishiMitra AI — Docker Compose
+# IBM SkillsBuild AICTE 2026
+# Run: docker-compose up -d
+# ============================================================
+
+services:
+  # ── Backend API ────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: krishimitra-backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - backend_uploads:/app/uploads
+    networks:
+      - krishimitra-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── Frontend React ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: krishimitra-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - krishimitra-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ── MongoDB Atlas (cloud) — no local container needed ──────
+  # MongoDB is hosted on Atlas: cluster0.g3n7juh.mongodb.net
+  # Local mongo container is disabled. MONGODB_URL in .env points to Atlas.
+  # Uncomment below only if you want a LOCAL fallback for offline dev:
+  # mongodb:
+  #   image: mongo:7.0
+  #   container_name: krishimitra-mongodb-local
+  #   ports: ["27017:27017"]
+  #   volumes: [mongo_data:/data/db]
+  #   networks: [krishimitra-net]
+
+  # ── ChromaDB Vector Store ──────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:0.4.24
+    container_name: krishimitra-chromadb
+    restart: unless-stopped
+    environment:
+      CHROMA_SERVER_HTTP_PORT: 8001
+      ANONYMIZED_TELEMETRY: "false"
+    ports:
+      - "8001:8001"
+    volumes:
+      - chroma_data:/chroma/.chroma/index
+    networks:
+      - krishimitra-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/heartbeat"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis Cache ─────────────────────────────────────────────
+  redis:
+    image: redis:7.2-alpine
+    container_name: krishimitra-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - krishimitra-net
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── LangFlow ───────────────────────────────────────────────
+  langflow:
+    image: logspace/langflow:1.0.0
+    container_name: krishimitra-langflow
+    restart: unless-stopped
+    environment:
+      LANGFLOW_SECRET_KEY: your-langflow-secret-key
+      LANGFLOW_DATABASE_URL: sqlite:////app/langflow.db
+    ports:
+      - "7860:7860"
+    volumes:
+      - langflow_data:/app
+      - ./langflow:/app/flows
+    networks:
+      - krishimitra-net
+
+# ── Volumes ────────────────────────────────────────────────
+volumes:
+  mongo_data:
+    driver: local
+  chroma_data:
+    driver: local
+  redis_data:
+    driver: local
+  langflow_data:
+    driver: local
+  backend_uploads:
+    driver: local
+
+# ── Networks ───────────────────────────────────────────────
+networks:
+  krishimitra-net:
+    driver: bridge

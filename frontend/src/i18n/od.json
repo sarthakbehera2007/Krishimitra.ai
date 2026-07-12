@@ -1,0 +1,65 @@
+{
+  "app_name": "କୃଷିମିତ୍ର AI",
+  "tagline": "ଆପଣଙ୍କ AI ଚାଷ ମିତ୍ର",
+  "nav": {
+    "dashboard": "ଡ୍ୟାସବୋର୍ଡ",
+    "chat": "AI ସହାୟକ",
+    "disease": "ରୋଗ ଚିହ୍ନଟ",
+    "crops": "ଫସଲ ପରାମର୍ଶ",
+    "weather": "ପାଣିପାଗ",
+    "market": "ବଜାର ମୂଲ୍ୟ",
+    "schemes": "ସରକାରୀ ଯୋଜନା",
+    "soil": "ମାଟି ପରୀକ୍ଷା",
+    "profile": "ପ୍ରୋଫାଇଲ"
+  },
+  "auth": {
+    "login": "ଲଗଇନ",
+    "register": "ପଞ୍ଜିକରଣ",
+    "logout": "ଲଗଆଉଟ",
+    "email": "ଇମେଲ",
+    "password": "ପାସ୍‌ୱାର୍ଡ",
+    "phone": "ଫୋନ ନମ୍ବର",
+    "name": "ପୂରା ନାମ",
+    "login_title": "ସ୍ୱାଗତ!",
+    "register_title": "କୃଷିମିତ୍ର AI ସହ ଯୋଗ ଦିଅନ୍ତୁ",
+    "no_account": "ଆକାଉଣ୍ଟ ନାହିଁ?",
+    "have_account": "ଆକାଉଣ୍ଟ ଅଛି?",
+    "create_account": "ଆକାଉଣ୍ଟ ତିଆରି କରନ୍ତୁ",
+    "sign_in": "ସାଇନ ଇନ"
+  },
+  "dashboard": {
+    "greeting": "{{time}} ନମସ୍କାର, {{name}}!",
+    "weather_title": "ଆଜିର ପାଣିପାଗ",
+    "market_title": "ବଜାର ମୂଲ୍ୟ",
+    "schemes_title": "ଆପଣଙ୍କ ଯୋଜନା",
+    "quick_actions": "ଶୀଘ୍ର କାର୍ଯ୍ୟ",
+    "ask_ai": "AI ଙ୍କୁ ପଚାରନ୍ତୁ",
+    "scan_disease": "ରୋଗ ଜାଞ୍ଚ",
+    "check_prices": "ମୂଲ୍ୟ ଜାଞ୍ଚ",
+    "soil_test": "ମାଟି ପରୀକ୍ଷା"
+  },
+  "chat": {
+    "title": "କୃଷିମିତ୍ର AI ସହାୟକ",
+    "subtitle": "ଚାଷ ବିଷୟରେ ଯାହା ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି ପଚାରନ୍ତୁ",
+    "placeholder": "କୃଷିମିତ୍ର AI ଙ୍କୁ ପଚାରନ୍ତୁ...",
+    "send": "ପଠାନ୍ତୁ",
+    "typing": "କୃଷିମିତ୍ର AI ଭାବୁଛି...",
+    "new_chat": "ନୂଆ ଆଲୋଚନା",
+    "powered_by": "IBM Granite 4.0 ଦ୍ୱାରା ଚାଳିତ",
+    "multi_agent": "ମଲ୍ଟି-ଏଜେଣ୍ଟ ମୋଡ",
+    "sources": "ଉତ୍ସ",
+    "follow_up": "ସମ୍ବନ୍ଧିତ ପ୍ରଶ୍ନ"
+  },
+  "common": {
+    "loading": "ଲୋଡ ହେଉଛି...",
+    "error": "କିଛି ଭୁଲ ହେଲା",
+    "retry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+    "save": "ସଞ୍ଚୟ",
+    "cancel": "ବାତିଲ",
+    "close": "ବନ୍ଦ",
+    "back": "ଫେରନ୍ତୁ",
+    "next": "ପରବର୍ତ୍ତୀ",
+    "submit": "ଦାଖଲ",
+    "powered_ibm": "IBM Granite 4.0 ଦ୍ୱାରା ଚାଳିତ"
+  }
+}
